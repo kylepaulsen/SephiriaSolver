@@ -5,6 +5,7 @@ let mergeSelA = null;
 let mergeSelB = null;
 let mergeRotA = 0;
 let mergeRotB = 0;
+let mergeFilter = '';
 
 // ── Open / Close ─────────────────────────────────────────────────
 
@@ -14,6 +15,7 @@ function openMergeDialog() {
   mergeSelB = null;
   mergeRotA = 0;
   mergeRotB = 0;
+  mergeFilter = '';
 
   const overlay = document.createElement('div');
   overlay.id = 'merge-overlay';
@@ -103,6 +105,17 @@ function buildMergeCenterPanel() {
   const center = document.createElement('div');
   center.className = 'merge-center';
 
+  const filterInput = document.createElement('input');
+  filterInput.className = 'search-input';
+  filterInput.placeholder = 'Filter tablets...';
+  filterInput.type = 'search';
+  filterInput.addEventListener('input', () => {
+    mergeFilter = filterInput.value;
+    renderMergePickerGrid('A');
+    renderMergePickerGrid('B');
+  });
+  center.appendChild(filterInput);
+
   const label = document.createElement('div');
   label.className = 'merge-preview-label';
   label.textContent = 'AOE Preview';
@@ -139,7 +152,13 @@ function renderMergePickerGrid(slot) {
 
   for (const t of items) {
     const cell = document.createElement('div');
-    cell.className = 'merge-picker-cell' + (selId === t.id ? ' selected' : '');
+    cell.className = 'merge-picker-cell';
+    if (selId === t.id) {
+      cell.classList.add('selected');
+    }
+    if (mergeFilter && !t.name.toLowerCase().includes(mergeFilter.toLowerCase())) {
+      cell.classList.add('filtered');
+    }
 
     const img = document.createElement('img');
     img.src = `sprites/${t.id}.png`;
