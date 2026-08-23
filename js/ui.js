@@ -36,6 +36,7 @@ function togglePicker() {
   sec.classList.toggle('expanded', pickerExpanded);
   btn.textContent = pickerExpanded ? 'Collapse ▼' : 'Expand ▲';
 }
+togglePicker();
 
 function toggleTabletSort() {
   setTabletSortMode(tabletSortMode === 'id' ? 'name' : 'id');
