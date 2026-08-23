@@ -142,7 +142,7 @@ body {
   padding: clamp(5px,0.5vh,9px) clamp(8px,0.8vw,14px);
 }
 
-.picker-search-container input {
+.search-input {
   background: var(--bg0);
   border: 1px solid var(--border);
   color: var(--text);
@@ -154,7 +154,7 @@ body {
   outline: 0;
 }
 
-.picker-search-container input:focus {
+.search-input:focus {
   border-color: var(--gold);
 }
 
@@ -465,6 +465,7 @@ body {
 .merge-picker-cell img { width:100%;height:100%;object-fit:cover;image-rendering:pixelated; }
 .merge-picker-cell:hover { border-color: var(--gold-dim); background: var(--bg3); }
 .merge-picker-cell.selected { border-color: var(--teal); background: rgba(78,205,196,0.1); }
+.merge-picker-cell.filtered img { opacity: 0.1; }
 
 .merge-sel-area {
   flex-shrink: 0;
@@ -539,6 +540,18 @@ body {
   padding: clamp(10px,1vh,16px) clamp(8px,0.8vw,13px);
   background: var(--bg0);
   overflow: hidden;
+  position: relative;
+}
+
+.merge-center .search-input {
+  position: absolute;
+  top: 0;
+  left: 0;
+  font-size: clamp(8px, 0.58vw, 11px);
+  padding: clamp(7.25px, 0.57vh, 9px) clamp(8px, 0.8vw, 13px);
+  border: 0;
+  border-radius: 0;
+  border-bottom: 1px solid var(--border);
 }
 
 .merge-preview-label {
