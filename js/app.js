@@ -5,9 +5,6 @@ async function bootstrap() {
   const overlay = document.getElementById('loading-overlay');
   const msg     = document.getElementById('loading-msg');
   try {
-    const res = await fetch('tablets.json');
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    TABLETS_DATA = await res.json();
     if (!TABLETS_DATA.items || !Array.isArray(TABLETS_DATA.items)) {
       throw new Error('tablets.json: expected { items: [...] }');
     }
@@ -15,9 +12,6 @@ async function bootstrap() {
 
     // Items are a separate file but share TABLET_MAP — they're registered per copy
     // on Apply (see registerSolverItems), not up front, since each copy is its own token.
-    const ires = await fetch('items.json');
-    if (!ires.ok) throw new Error(`items.json: HTTP ${ires.status}`);
-    ITEMS_DATA = await ires.json();
     if (!ITEMS_DATA.items || !Array.isArray(ITEMS_DATA.items)) {
       throw new Error('items.json: expected { items: [...] }');
     }

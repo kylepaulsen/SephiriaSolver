@@ -1,4 +1,4 @@
-{
+TABLETS_DATA = {
 	"name": "Tablets",
 	"version": 1,
 	"items": [
@@ -625,4 +625,4 @@
 			"grantsExemption": [[1, 0]]
 		}
 	]
-}
+};

@@ -1,4 +1,4 @@
-{
+ITEMS_DATA = {
 	"name": "Items",
 	"version": 1,
 	"_comment": "Offsets use the same convention as tablets.json effects: [dx, dy] where +dx is right and +dy is UP (applied as row - dy).",
